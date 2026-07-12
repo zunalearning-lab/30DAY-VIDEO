@@ -1,0 +1,1210 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>X100 CREATOR SYSTEM™ - Build Your Personal Brand With Video & AI</title>
+    <meta name="description" content="Hệ thống xây dựng thương hiệu cá nhân và tạo khách hàng từ video & AI trong 30 ngày.">
+    
+    <!-- Google Fonts: Be Vietnam Pro -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Be Vietnam Pro"', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: {
+                            DEFAULT: '#051C3F',
+                            light: '#0A2B5E',
+                            dark: '#020E22'
+                        },
+                        gold: {
+                            DEFAULT: '#F6C343',
+                            light: '#FFFDE7',
+                            dark: '#D49512',
+                            amber: '#F57F17'
+                        }
+                    },
+                    backgroundImage: {
+                        'gold-gradient': 'linear-gradient(to bottom, #FFFDE7 0%, #F6C343 30%, #D49512 50%, #F6C343 70%, #FFFDE7 100%)',
+                        'btn-gradient': 'linear-gradient(to right, #FFCA28 0%, #F57F17 100%)',
+                        'dark-gradient': 'radial-gradient(circle at top center, #051C3F 0%, #020E22 100%)',
+                        'radial-glow': 'radial-gradient(circle at center, rgba(246, 195, 67, 0.15) 0%, rgba(2, 14, 34, 0) 70%)',
+                    },
+                    boxShadow: {
+                        'gold-glow': '0 0 20px rgba(246, 195, 67, 0.4)',
+                        'gold-glow-hover': '0 0 30px rgba(246, 195, 67, 0.7)',
+                    },
+                    animation: {
+                        'shine': 'shine 3s infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        shine: {
+                            '0%': { left: '-100%' },
+                            '20%': { left: '100%' },
+                            '100%': { left: '100%' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Custom CSS for Glassmorphism & SaaS Aesthetic -->
+    <style type="text/tailwindcss">
+        h1, h2, h3, h4, h5, h6 {
+            line-height: 1.35 !important;
+        }
+        @layer utilities {
+            .glass-card {
+                @apply bg-[#051C3F]/40 backdrop-blur-md border border-gold/20 rounded-2xl;
+                box-shadow: inset 0 0 10px rgba(246, 195, 67, 0.05), 0 10px 20px rgba(0,0,0,0.5);
+            }
+            .glass-card-premium {
+                @apply bg-gradient-to-br from-[#051C3F]/80 to-[#020E22]/90 backdrop-blur-xl border border-gold/40 rounded-3xl shadow-2xl;
+                box-shadow: inset 0 0 20px rgba(246, 195, 67, 0.1), 0 20px 40px rgba(0,0,0,0.8);
+            }
+            .text-gradient {
+                background: linear-gradient(to bottom, #FFFDE7 0%, #F6C343 30%, #D49512 50%, #F6C343 70%, #FFFDE7 100%);
+                -webkit-background-clip: text;
+                background-clip: text;
+                -webkit-text-fill-color: transparent;
+                color: transparent;
+                -webkit-box-decoration-break: clone;
+                box-decoration-break: clone;
+                padding-bottom: 0.1em;
+            }
+            .btn-primary {
+                @apply relative overflow-hidden bg-btn-gradient text-white font-black uppercase tracking-widest rounded-full px-10 py-5 shadow-gold-glow hover:shadow-gold-glow-hover transform hover:-translate-y-1 transition-all duration-300 text-center inline-flex justify-center items-center gap-2 border border-gold-light/40 text-lg;
+                text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+            }
+            
+            .btn-primary::after {
+                content: "";
+                position: absolute;
+                top: 0;
+                left: -100%;
+                width: 50%;
+                height: 100%;
+                background: linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.5) 50%, rgba(255,255,255,0) 100%);
+                transform: skewX(-25deg);
+                animation: shine 3s infinite;
+            }
+            
+            /* Animations */
+            .reveal {
+                opacity: 0;
+                transform: translateY(30px);
+                transition: all 0.8s ease-out;
+            }
+            .reveal.active {
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+            /* SaaS Dashboard Mockup */
+            .saas-mockup {
+                border-radius: 12px;
+                background: #020E22;
+                border: 1px solid rgba(246, 195, 67, 0.3);
+                box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255,255,255,0.1);
+                overflow: hidden;
+                position: relative;
+            }
+            .saas-mockup-header {
+                height: 30px;
+                background: rgba(255,255,255,0.05);
+                border-bottom: 1px solid rgba(255,255,255,0.1);
+                display: flex;
+                align-items: center;
+                padding: 0 15px;
+                gap: 6px;
+            }
+            .saas-mockup-dot {
+                width: 10px; height: 10px; border-radius: 50%;
+            }
+
+            /* Timeline */
+            .timeline-container {
+                position: relative;
+            }
+            .timeline-container::before {
+                content: '';
+                position: absolute;
+                top: 0; left: 24px; height: 100%; width: 2px;
+                background: rgba(246, 195, 67, 0.2);
+            }
+            @media (min-width: 768px) {
+                .timeline-container::before {
+                    left: 50%; transform: translateX(-50%);
+                }
+            }
+
+            /* Masonry */
+            .masonry {
+                column-count: 1;
+                column-gap: 1.5rem;
+            }
+            @media (min-width: 640px) { .masonry { column-count: 2; } }
+            @media (min-width: 1024px) { .masonry { column-count: 3; } }
+            .masonry-item {
+                break-inside: avoid;
+                margin-bottom: 1.5rem;
+            }
+
+            /* Custom Flow Arrow */
+            .flow-arrow::after {
+                content: '\f063';
+                font-family: 'Font Awesome 6 Free';
+                font-weight: 900;
+                position: absolute;
+                bottom: -30px;
+                left: 50%;
+                transform: translateX(-50%);
+                color: #F6C343;
+                font-size: 1.5rem;
+            }
+            .flow-arrow:last-child::after { display: none; }
+        }
+
+        body {
+            background-color: #020E22;
+            background-image: radial-gradient(circle at top center, #051C3F 0%, #020E22 100%);
+            background-attachment: fixed;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 10px; }
+        ::-webkit-scrollbar-track { background: #020E22; }
+        ::-webkit-scrollbar-thumb { background: #F6C343; border-radius: 5px; }
+        ::-webkit-scrollbar-thumb:hover { background: #D49512; }
+        /* Hide scrollbar for slider */
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        
+        /* Animated Strikethrough */
+        @keyframes strike {
+            0% { transform: scaleX(0); }
+            100% { transform: scaleX(1); }
+        }
+        .reveal.active .animate-strike {
+            animation: strike 0.8s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+            animation-delay: 0.4s;
+        }
+    </style>
+</head>
+<body class="antialiased font-sans">
+
+    <!-- Sticky Mobile CTA -->
+    <div id="stickyCTA" class="fixed bottom-0 left-0 w-full p-4 bg-[#020E22]/90 backdrop-blur-lg border-t border-gold/20 z-50 transform translate-y-full transition-transform duration-300 md:hidden flex justify-center shadow-[0_-10px_20px_rgba(0,0,0,0.5)]">
+        <a href="#pricing" class="btn-primary w-full text-base py-3">ĐĂNG KÝ NGAY</a>
+    </div>
+
+    <!-- SECTION 1: HERO -->
+    <section class="relative pt-20 pb-24 overflow-hidden min-h-screen flex items-center">
+        <!-- Glow effects -->
+        <div class="absolute top-0 left-0 w-full h-full bg-radial-glow opacity-60 pointer-events-none"></div>
+        <div class="absolute top-1/4 right-0 w-96 h-96 bg-gold/20 rounded-full blur-[100px] pointer-events-none"></div>
+        
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="flex flex-col lg:flex-row items-center gap-12">
+                <!-- Text Content -->
+                <div class="w-full lg:w-7/12 text-center lg:text-left reveal">
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-gold/30 bg-gold/10 text-gold-light text-sm font-bold tracking-widest mb-6">
+                        <i class="fa-solid fa-bolt text-gold"></i>
+                        X100 CREATOR SYSTEM™
+                    </div>
+                    
+                    <h1 class="text-3xl md:text-4xl lg:text-5xl font-black mb-6">
+                        <span class="block text-gray-300 text-xl md:text-3xl lg:text-3xl mb-2 font-bold tracking-tight">Biến chiếc điện thoại thành công cụ</span>
+                        <span class="text-gradient whitespace-nowrap text-[22px] sm:text-[28px] md:text-[36px] lg:text-[32px] xl:text-[40px] block">Xây Dựng Thương Hiệu Cá Nhân</span>
+                        <span class="block text-gray-300 text-lg md:text-2xl lg:text-[26px] mt-2 font-bold tracking-tight">Và Tạo Khách Hàng Chỉ Trong 30 Ngày.</span>
+                    </h1>
+                    
+                    <p class="text-xl text-gray-400 mb-10 max-w-2xl mx-auto lg:mx-0 font-medium hidden md:block">
+                        Build Your Personal Brand With Video & AI. Không cần Studio. Không cần Ekip. Khách hàng cảm nhận bạn đang sở hữu một hệ thống hoàn chỉnh.
+                    </p>
+                    
+                    <a href="#pricing" class="btn-primary w-full md:w-auto mb-10">
+                        ĐĂNG KÝ NGAY
+                        <i class="fa-solid fa-arrow-right ml-2"></i>
+                    </a>
+                    
+                    <!-- Quick Stats -->
+                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-8 pt-6 border-t border-white/10">
+                        <div>
+                            <p class="text-3xl font-black text-gold"><span class="counter" data-target="400">0</span>+</p>
+                            <p class="text-sm text-gray-400 font-medium uppercase tracking-wider">Học viên</p>
+                        </div>
+                        <div class="w-px h-12 bg-white/10"></div>
+                        <div>
+                            <p class="text-3xl font-black text-gold"><span class="counter" data-target="80">0</span>%</p>
+                            <p class="text-sm text-gray-400 font-medium uppercase tracking-wider">Chủ doanh nghiệp</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Visual Content (Image + Video) -->
+                <div class="w-full lg:w-5/12 relative reveal">
+                    <div class="relative w-full aspect-square md:aspect-[4/3] rounded-3xl overflow-hidden glass-card border-gold/40 p-2">
+                        <div class="w-full h-full relative rounded-2xl overflow-hidden bg-[#0a1526]">
+                            <!-- Giảng viên Image -->
+                            <img src="images/hero-bg.jpg" alt="Trần Trung Dũng Coaching" class="w-full h-full object-cover object-top opacity-80 mix-blend-luminosity hover:mix-blend-normal transition-all duration-700">
+                            
+                            <!-- Video Autoplay Mute Overlap -->
+                            <div class="absolute bottom-4 right-4 w-1/3 aspect-[9/16] rounded-xl overflow-hidden border-2 border-gold shadow-2xl animate-float">
+                                <!-- Giả lập Video -->
+                                <img src="https://placehold.co/300x533/020E22/FFFDE7?text=Autoplay+Video" class="w-full h-full object-cover" alt="Video">
+                                <div class="absolute inset-0 flex items-center justify-center bg-black/20">
+                                    <div class="w-10 h-10 bg-red-600 rounded-full flex items-center justify-center animate-pulse">
+                                        <div class="w-2 h-2 bg-white rounded-full"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 2: IDENTITY -->
+    <section class="py-24 relative bg-[#03122b]">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-3xl md:text-5xl font-black mb-4">Hệ thống này <span class="text-gradient">dành cho ai?</span></h2>
+                <p class="text-gray-400 text-lg">Nếu bạn thuộc nhóm này, X100 CREATOR SYSTEM™ sinh ra dành cho bạn.</p>
+            </div>
+            
+            <!-- Dành cho ai (8 Card) -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6 mb-16 reveal">
+                <!-- Card 1 -->
+                <div class="glass-card p-6 text-center hover:-translate-y-2 transition-transform duration-300 group cursor-default">
+                    <div class="w-16 h-16 mx-auto rounded-full bg-gold/10 flex items-center justify-center mb-4 group-hover:bg-gold/20 transition-colors">
+                        <i class="fa-solid fa-briefcase text-2xl text-gold"></i>
+                    </div>
+                    <h3 class="font-bold text-gray-200">Chủ doanh nghiệp</h3>
+                </div>
+                <!-- Card 2 -->
+                <div class="glass-card p-6 text-center hover:-translate-y-2 transition-transform duration-300 group cursor-default">
+                    <div class="w-16 h-16 mx-auto rounded-full bg-gold/10 flex items-center justify-center mb-4 group-hover:bg-gold/20 transition-colors">
+                        <i class="fa-solid fa-store text-2xl text-gold"></i>
+                    </div>
+                    <h3 class="font-bold text-gray-200">Người kinh doanh</h3>
+                </div>
+                <!-- Card 3 -->
+                <div class="glass-card p-6 text-center hover:-translate-y-2 transition-transform duration-300 group cursor-default">
+                    <div class="w-16 h-16 mx-auto rounded-full bg-gold/10 flex items-center justify-center mb-4 group-hover:bg-gold/20 transition-colors">
+                        <i class="fa-solid fa-chalkboard-user text-2xl text-gold"></i>
+                    </div>
+                    <h3 class="font-bold text-gray-200">Coach</h3>
+                </div>
+                <!-- Card 4 -->
+                <div class="glass-card p-6 text-center hover:-translate-y-2 transition-transform duration-300 group cursor-default">
+                    <div class="w-16 h-16 mx-auto rounded-full bg-gold/10 flex items-center justify-center mb-4 group-hover:bg-gold/20 transition-colors">
+                        <i class="fa-solid fa-person-chalkboard text-2xl text-gold"></i>
+                    </div>
+                    <h3 class="font-bold text-gray-200">Trainer</h3>
+                </div>
+                <!-- Card 5 -->
+                <div class="glass-card p-6 text-center hover:-translate-y-2 transition-transform duration-300 group cursor-default">
+                    <div class="w-16 h-16 mx-auto rounded-full bg-gold/10 flex items-center justify-center mb-4 group-hover:bg-gold/20 transition-colors">
+                        <i class="fa-solid fa-microphone text-2xl text-gold"></i>
+                    </div>
+                    <h3 class="font-bold text-gray-200">Speaker</h3>
+                </div>
+                <!-- Card 6 -->
+                <div class="glass-card p-6 text-center hover:-translate-y-2 transition-transform duration-300 group cursor-default">
+                    <div class="w-16 h-16 mx-auto rounded-full bg-gold/10 flex items-center justify-center mb-4 group-hover:bg-gold/20 transition-colors">
+                        <i class="fa-solid fa-star text-2xl text-gold"></i>
+                    </div>
+                    <h3 class="font-bold text-gray-200">Chuyên gia</h3>
+                </div>
+                <!-- Card 7 -->
+                <div class="glass-card p-6 text-center hover:-translate-y-2 transition-transform duration-300 group cursor-default">
+                    <div class="w-16 h-16 mx-auto rounded-full bg-gold/10 flex items-center justify-center mb-4 group-hover:bg-gold/20 transition-colors">
+                        <i class="fa-solid fa-laptop-code text-2xl text-gold"></i>
+                    </div>
+                    <h3 class="font-bold text-gray-200">Freelancer</h3>
+                </div>
+                <!-- Card 8 -->
+                <div class="glass-card p-6 text-center hover:-translate-y-2 transition-transform duration-300 group cursor-default">
+                    <div class="w-16 h-16 mx-auto rounded-full bg-gold/10 flex items-center justify-center mb-4 group-hover:bg-gold/20 transition-colors">
+                        <i class="fa-solid fa-hashtag text-2xl text-gold"></i>
+                    </div>
+                    <h3 class="font-bold text-gray-200">Người muốn xây dựng THCN</h3>
+                </div>
+            </div>
+
+            <!-- Không dành cho ai (4 Card) -->
+            <div class="mt-20 reveal">
+                <div class="text-center mb-10">
+                    <h3 class="text-2xl font-bold text-gray-400">KHÔNG DÀNH CHO</h3>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                    <div class="glass-card border-red-900/30 bg-red-900/5 p-6 text-center">
+                        <i class="fa-solid fa-xmark text-red-500 text-3xl mb-3"></i>
+                        <p class="font-medium text-gray-300">Lười biếng, muốn giàu nhanh</p>
+                    </div>
+                    <div class="glass-card border-red-900/30 bg-red-900/5 p-6 text-center">
+                        <i class="fa-solid fa-xmark text-red-500 text-3xl mb-3"></i>
+                        <p class="font-medium text-gray-300">Không cam kết hành động</p>
+                    </div>
+                    <div class="glass-card border-red-900/30 bg-red-900/5 p-6 text-center">
+                        <i class="fa-solid fa-xmark text-red-500 text-3xl mb-3"></i>
+                        <p class="font-medium text-gray-300">Chỉ học lý thuyết, không làm</p>
+                    </div>
+                    <div class="glass-card border-red-900/30 bg-red-900/5 p-6 text-center">
+                        <i class="fa-solid fa-xmark text-red-500 text-3xl mb-3"></i>
+                        <p class="font-medium text-gray-300">Không có chuyên môn cốt lõi</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 3: PAIN -->
+    <section class="py-24 relative border-t border-white/5">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-3xl md:text-5xl font-black mb-4">Sự thật phũ phàng về <br class="hidden md:block"/><span class="text-gray-200 relative inline-block">Làm Video<span class="absolute left-[-5%] top-[55%] w-[110%] h-[4px] md:h-[6px] bg-red-600 -translate-y-1/2 scale-x-0 origin-left animate-strike"></span></span></h2>
+                <p class="text-gray-400 text-lg max-w-2xl mx-auto">Bạn có đang vật lộn với những rào cản này mỗi khi nhắc đến việc xây dựng thương hiệu cá nhân?</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 reveal">
+                <!-- 8 Pain Points -->
+                <div class="glass-card p-6 flex flex-col items-center text-center border-t-2 border-t-red-500/50">
+                    <div class="w-12 h-12 bg-red-500/10 rounded-lg flex items-center justify-center text-red-400 mb-4 text-xl"><i class="fa-solid fa-video-slash"></i></div>
+                    <h3 class="font-bold text-gray-200">Không dám lên hình</h3>
+                </div>
+                <div class="glass-card p-6 flex flex-col items-center text-center border-t-2 border-t-red-500/50">
+                    <div class="w-12 h-12 bg-red-500/10 rounded-lg flex items-center justify-center text-red-400 mb-4 text-xl"><i class="fa-solid fa-comment-slash"></i></div>
+                    <h3 class="font-bold text-gray-200">Không biết nói gì</h3>
+                </div>
+                <div class="glass-card p-6 flex flex-col items-center text-center border-t-2 border-t-red-500/50">
+                    <div class="w-12 h-12 bg-red-500/10 rounded-lg flex items-center justify-center text-red-400 mb-4 text-xl"><i class="fa-solid fa-mobile-screen"></i></div>
+                    <h3 class="font-bold text-gray-200">Không biết quay</h3>
+                </div>
+                <div class="glass-card p-6 flex flex-col items-center text-center border-t-2 border-t-red-500/50">
+                    <div class="w-12 h-12 bg-red-500/10 rounded-lg flex items-center justify-center text-red-400 mb-4 text-xl"><i class="fa-solid fa-pen-nib"></i></div>
+                    <h3 class="font-bold text-gray-200">Không biết viết kịch bản</h3>
+                </div>
+                <div class="glass-card p-6 flex flex-col items-center text-center border-t-2 border-t-red-500/50">
+                    <div class="w-12 h-12 bg-red-500/10 rounded-lg flex items-center justify-center text-red-400 mb-4 text-xl"><i class="fa-solid fa-scissors"></i></div>
+                    <h3 class="font-bold text-gray-200">Không biết edit</h3>
+                </div>
+                <div class="glass-card p-6 flex flex-col items-center text-center border-t-2 border-t-red-500/50">
+                    <div class="w-12 h-12 bg-red-500/10 rounded-lg flex items-center justify-center text-red-400 mb-4 text-xl"><i class="fa-solid fa-eye-slash"></i></div>
+                    <h3 class="font-bold text-gray-200">Video lẹt đẹt vài View</h3>
+                </div>
+                <div class="glass-card p-6 flex flex-col items-center text-center border-t-2 border-t-red-500/50">
+                    <div class="w-12 h-12 bg-red-500/10 rounded-lg flex items-center justify-center text-red-400 mb-4 text-xl"><i class="fa-solid fa-users-slash"></i></div>
+                    <h3 class="font-bold text-gray-200">Không có khách hàng</h3>
+                </div>
+                <div class="glass-card p-6 flex flex-col items-center text-center border-t-2 border-t-red-500/50">
+                    <div class="w-12 h-12 bg-red-500/10 rounded-lg flex items-center justify-center text-red-400 mb-4 text-xl"><i class="fa-solid fa-person-circle-exclamation"></i></div>
+                    <h3 class="font-bold text-gray-200">Thiếu người hướng dẫn</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 4: DREAM OUTCOME -->
+    <section class="py-24 relative bg-[#020E22]">
+        <div class="absolute inset-0 bg-gold-gradient opacity-[0.03]"></div>
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-3xl md:text-5xl font-black mb-4">Sau 30 ngày, bạn sẽ có <br class="hidden md:block"/><span class="text-gradient whitespace-nowrap text-[22px] sm:text-3xl md:text-5xl block md:inline mt-2 md:mt-0">Hệ Thống Nội Dung Hoàn Chỉnh</span></h2>
+                <div class="flex flex-wrap justify-center gap-4 mt-8 max-w-4xl mx-auto">
+                    <span class="px-4 py-2 bg-white/5 border border-white/10 rounded-full text-sm font-medium"><i class="fa-solid fa-check text-green-400 mr-2"></i>Tự tin trước Camera</span>
+                    <span class="px-4 py-2 bg-white/5 border border-white/10 rounded-full text-sm font-medium"><i class="fa-solid fa-check text-green-400 mr-2"></i>Biết tạo Video</span>
+                    <span class="px-4 py-2 bg-white/5 border border-white/10 rounded-full text-sm font-medium"><i class="fa-solid fa-check text-green-400 mr-2"></i>Biết xây thương hiệu</span>
+                    <span class="px-4 py-2 bg-white/5 border border-white/10 rounded-full text-sm font-medium"><i class="fa-solid fa-check text-green-400 mr-2"></i>Tạo khách hàng từ Video</span>
+                    <span class="px-4 py-2 bg-white/5 border border-white/10 rounded-full text-sm font-medium"><i class="fa-solid fa-check text-green-400 mr-2"></i>Thành thạo AI</span>
+                </div>
+            </div>
+
+            <!-- Before/After Real Students -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 reveal">
+                <!-- Student 1 -->
+                <div class="glass-card overflow-hidden">
+                    <div class="flex h-48 md:h-64">
+                        <div class="w-1/2 relative border-r border-white/10">
+                            <img src="https://placehold.co/400x400/111/333?text=Tr%C6%B0%E1%BB%9Bc+30+Ng%C3%A0y" class="w-full h-full object-cover grayscale opacity-50" alt="Before">
+                            <div class="absolute top-2 left-2 bg-black/60 text-xs px-2 py-1 rounded text-gray-400">BEFORE</div>
+                        </div>
+                        <div class="w-1/2 relative">
+                            <img src="https://placehold.co/400x400/0a1526/F6C343?text=Sau+30+Ng%C3%A0y" class="w-full h-full object-cover" alt="After">
+                            <div class="absolute top-2 right-2 bg-gold text-primary font-bold text-xs px-2 py-1 rounded">AFTER</div>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h4 class="font-bold text-xl mb-2 text-white">Chủ doanh nghiệp A</h4>
+                        <p class="text-sm text-gray-400">Từ người không dám nói trước ống kính đến việc sở hữu kênh nghìn view, khách hàng inbox liên tục.</p>
+                    </div>
+                </div>
+                
+                <!-- Student 2 -->
+                <div class="glass-card overflow-hidden">
+                    <div class="flex h-48 md:h-64">
+                        <div class="w-1/2 relative border-r border-white/10">
+                            <img src="https://placehold.co/400x400/111/333?text=Tr%C6%B0%E1%BB%9Bc+30+Ng%C3%A0y" class="w-full h-full object-cover grayscale opacity-50" alt="Before">
+                            <div class="absolute top-2 left-2 bg-black/60 text-xs px-2 py-1 rounded text-gray-400">BEFORE</div>
+                        </div>
+                        <div class="w-1/2 relative">
+                            <img src="https://placehold.co/400x400/0a1526/F6C343?text=Sau+30+Ng%C3%A0y" class="w-full h-full object-cover" alt="After">
+                            <div class="absolute top-2 right-2 bg-gold text-primary font-bold text-xs px-2 py-1 rounded">AFTER</div>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h4 class="font-bold text-xl mb-2 text-white">Chuyên gia B</h4>
+                        <p class="text-sm text-gray-400">Tự tin xây dựng kịch bản chuyên sâu bằng AI và quay dựng mượt mà chỉ với một chiếc điện thoại.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <p class="text-xl font-bold text-gold italic">"Họ đã làm được. Bạn cũng vậy."</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 5: WHY EVERYTHING FAILED -->
+    <section class="py-24 relative bg-[#010814]">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-[22px] sm:text-3xl md:text-5xl font-black mb-4 whitespace-nowrap">Tại sao các khóa học ngoài kia <br class="hidden md:block"/><span class="text-red-500 block md:inline mt-1 md:mt-0">THẤT BẠI?</span></h2>
+                <p class="text-gray-400 text-lg">Họ dạy bạn dùng Tool, nhưng không dạy bạn Hệ Thống.</p>
+            </div>
+            
+            <!-- Flow Diagram -->
+            <div class="max-w-2xl mx-auto reveal">
+                <div class="flex flex-col items-center gap-8 relative">
+                    <div class="glass-card p-4 w-full text-center border-red-500/30 flow-arrow relative">
+                        <span class="text-gray-300 font-bold">Học cách làm Youtube</span>
+                    </div>
+                    <div class="glass-card p-4 w-full text-center border-red-500/30 flow-arrow relative">
+                        <span class="text-gray-300 font-bold">Chuyển sang học TikTok</span>
+                    </div>
+                    <div class="glass-card p-4 w-full text-center border-red-500/30 flow-arrow relative">
+                        <span class="text-gray-300 font-bold">Học lớp CapCut kỹ xảo</span>
+                    </div>
+                    <div class="glass-card p-4 w-full text-center border-red-500/30 flow-arrow relative">
+                        <span class="text-gray-300 font-bold">Về nhà KHÔNG BIẾT THỰC HÀNH TỪ ĐÂU</span>
+                    </div>
+                    <div class="glass-card p-6 w-full text-center border-red-500 bg-red-500/10 relative">
+                        <span class="text-red-400 font-black text-2xl">BỎ CUỘC & MẤT TIỀN</span>
+                    </div>
+                </div>
+                
+                <div class="mt-16 text-center">
+                    <h3 class="text-2xl font-bold text-white mb-4">Lý do cốt lõi: BẠN THIẾU MỘT HỆ THỐNG (SYSTEM)</h3>
+                    <p class="text-gray-400">Một hệ thống kết nối từ Việc tìm ý tưởng -> Kịch bản -> Quay -> Dựng -> Tối ưu phân phối. Đó là lý do X100 CREATOR SYSTEM ra đời.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 6: X100 CREATOR SYSTEM -->
+    <section class="py-24 relative bg-[#020E22] overflow-hidden">
+        <div class="absolute inset-0 bg-radial-glow opacity-30"></div>
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="text-center mb-16 reveal">
+                <div class="inline-block px-4 py-1 rounded-full border border-gold/50 bg-gold/10 text-gold font-bold text-sm mb-4">THE UNIQUE MECHANISM</div>
+                <h2 class="text-3xl md:text-5xl font-black mb-4">Giới thiệu <br class="hidden md:block"/><span class="text-gradient">X100 CREATOR SYSTEM™</span></h2>
+                <p class="text-gray-400 text-lg">5 Trụ cột vững chắc giúp bạn phát triển không giới hạn.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-6 reveal">
+                <!-- Pillar 1 -->
+                <div class="glass-card p-6 relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 text-7xl font-black text-white/5 -mt-4 -mr-2 group-hover:text-gold/10 transition-colors">1</div>
+                    <h3 class="text-xl font-bold text-gold mb-3">LIVE COACHING</h3>
+                    <p class="text-sm text-gray-300">12 buổi Zoom trực tiếp, sửa lỗi thực tế, không học lý thuyết suông.</p>
+                </div>
+                <!-- Pillar 2 -->
+                <div class="glass-card p-6 relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 text-7xl font-black text-white/5 -mt-4 -mr-2 group-hover:text-gold/10 transition-colors">2</div>
+                    <h3 class="text-xl font-bold text-gold mb-3">ACTION SPRINT</h3>
+                    <p class="text-sm text-gray-300">30 ngày thực chiến ép khuôn kỷ luật. Làm video mỗi ngày dưới sự giám sát.</p>
+                </div>
+                <!-- Pillar 3 -->
+                <div class="glass-card p-6 relative overflow-hidden group bg-gold/5 border-gold/40">
+                    <div class="absolute top-0 right-0 text-7xl font-black text-gold/10 -mt-4 -mr-2">3</div>
+                    <h3 class="text-xl font-bold text-white mb-3">X100 AI™</h3>
+                    <p class="text-sm text-gray-300">Hệ thống Prompt AI độc quyền giúp viết kịch bản, lên ý tưởng trong 5 giây.</p>
+                </div>
+                <!-- Pillar 4 -->
+                <div class="glass-card p-6 relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 text-7xl font-black text-white/5 -mt-4 -mr-2 group-hover:text-gold/10 transition-colors">4</div>
+                    <h3 class="text-xl font-bold text-gold mb-3">GROWTH NETWORK</h3>
+                    <p class="text-sm text-gray-300">Cộng đồng Skool & Zalo. Chéo tương tác, hợp tác chéo tạo đòn bẩy.</p>
+                </div>
+                <!-- Pillar 5 -->
+                <div class="glass-card p-6 relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 text-7xl font-black text-white/5 -mt-4 -mr-2 group-hover:text-gold/10 transition-colors">5</div>
+                    <h3 class="text-xl font-bold text-gold mb-3">IMPROVEMENT</h3>
+                    <p class="text-sm text-gray-300">Học lại miễn phí, update liên tục. Review riêng cho học viên xuất sắc.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 7: X100 CREATOR AI (SaaS Style) -->
+    <section class="py-24 relative bg-[#041024] overflow-hidden">
+        <!-- Dashboard Background Elements -->
+        <div class="absolute top-0 left-0 w-full h-full bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCI+PHBhdGggZD0iTTIwIDIwTDAgMjBMMCAwTDIwIDBMMjAgMjBaIiBmaWxsPSJyZ2JhKDI1NSwyNTUsMjU1LDAuMDIpIi8+PC9zdmc+')] opacity-20"></div>
+        
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="text-center mb-16 reveal">
+                <div class="inline-block px-4 py-1 rounded-full bg-blue-500/10 border border-blue-500/30 text-blue-400 font-bold text-sm mb-4">
+                    <i class="fa-solid fa-robot mr-2"></i>THE UNFAIR ADVANTAGE
+                </div>
+                <h2 class="text-3xl md:text-5xl font-black mb-4">Vũ Khí Bí Mật: <br class="hidden md:block"/><span class="text-gradient">X100 CREATOR AI™</span></h2>
+                <p class="text-gray-400 text-lg max-w-2xl mx-auto">AI không thay thế bạn. AI giúp bạn trở thành Creator nhanh gấp 10 lần. Trị giá hơn 3.000.000 VNĐ.</p>
+            </div>
+
+            <!-- SaaS Mockup UI -->
+            <div class="saas-mockup max-w-5xl mx-auto mb-16 reveal tilt-effect">
+                <div class="saas-mockup-header">
+                    <div class="saas-mockup-dot bg-red-500"></div>
+                    <div class="saas-mockup-dot bg-yellow-500"></div>
+                    <div class="saas-mockup-dot bg-green-500"></div>
+                    <div class="mx-auto text-xs text-gray-500 font-mono">x100creator-ai-dashboard</div>
+                </div>
+                <div class="flex flex-col md:flex-row h-auto md:h-[500px]">
+                    <!-- Sidebar -->
+                    <div class="w-full md:w-64 bg-black/40 border-r border-white/5 p-4 flex flex-col gap-2">
+                        <div class="px-3 py-2 bg-white/10 rounded border border-white/10 text-sm font-bold flex items-center gap-2"><i class="fa-solid fa-wand-magic-sparkles text-gold"></i> AI Tools</div>
+                        <div class="px-3 py-2 text-gray-400 text-sm flex items-center gap-2"><i class="fa-solid fa-calendar-days"></i> Content Calendar</div>
+                        <div class="px-3 py-2 text-gray-400 text-sm flex items-center gap-2"><i class="fa-solid fa-chart-line"></i> Viral Analytics</div>
+                    </div>
+                    <!-- Main Content -->
+                    <div class="flex-1 p-6 md:p-8 bg-gradient-to-br from-[#051C3F]/20 to-black/50 relative">
+                        <h3 class="text-xl font-bold mb-6 flex items-center gap-2">Generate Script <span class="px-2 py-0.5 rounded text-[10px] bg-green-500/20 text-green-400 uppercase tracking-wider">Ready</span></h3>
+                        
+                        <!-- Chat UI Simulation -->
+                        <div class="flex flex-col gap-4">
+                            <div class="flex gap-4">
+                                <div class="w-8 h-8 rounded-full bg-blue-500/20 flex items-center justify-center shrink-0"><i class="fa-solid fa-user text-xs"></i></div>
+                                <div class="bg-white/5 p-3 rounded-2xl rounded-tl-none border border-white/10 text-sm text-gray-300">
+                                    Viết cho tôi một kịch bản Video ngắn về "Sai lầm khi khởi nghiệp" dành cho Chủ doanh nghiệp.
+                                </div>
+                            </div>
+                            <div class="flex gap-4">
+                                <div class="w-8 h-8 rounded-full bg-gold/20 flex items-center justify-center shrink-0"><i class="fa-solid fa-robot text-gold text-xs"></i></div>
+                                <div class="bg-gold/5 p-4 rounded-2xl rounded-tl-none border border-gold/20 text-sm text-gray-300 w-full shadow-gold-glow">
+                                    <p class="font-bold text-gold mb-2">Đã tạo xong X100 Script (Khung chuẩn 30s):</p>
+                                    <p class="text-gray-400 mb-1"><strong class="text-white">Hook (0-3s):</strong> "Bạn cày 16 tiếng/ngày nhưng công ty vẫn lỗ? Đây là 1 sai lầm chí mạng..."</p>
+                                    <p class="text-gray-400 mb-1"><strong class="text-white">Body (3-20s):</strong> [Phân tích sai lầm về việc ôm đồm không giao việc]</p>
+                                    <p class="text-gray-400"><strong class="text-white">CTA (20-30s):</strong> "Follow tôi để biết cách tối ưu vận hành ngay hôm nay!"</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 8 AI Features -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 reveal">
+                <div class="glass-card p-4 text-center border-gold/20"><h4 class="font-bold text-gold text-sm md:text-base">AI Hook</h4><p class="text-xs text-gray-400 mt-1">3 giây giữ chân</p></div>
+                <div class="glass-card p-4 text-center border-gold/20"><h4 class="font-bold text-gold text-sm md:text-base">AI Script</h4><p class="text-xs text-gray-400 mt-1">Kịch bản chuyển đổi</p></div>
+                <div class="glass-card p-4 text-center border-gold/20"><h4 class="font-bold text-gold text-sm md:text-base">AI DNA</h4><p class="text-xs text-gray-400 mt-1">Định vị cá nhân</p></div>
+                <div class="glass-card p-4 text-center border-gold/20"><h4 class="font-bold text-gold text-sm md:text-base">AI Caption</h4><p class="text-xs text-gray-400 mt-1">Chuẩn SEO nền tảng</p></div>
+                <div class="glass-card p-4 text-center border-gold/20"><h4 class="font-bold text-gold text-sm md:text-base">AI CTA</h4><p class="text-xs text-gray-400 mt-1">Kêu gọi hành động</p></div>
+                <div class="glass-card p-4 text-center border-gold/20"><h4 class="font-bold text-gold text-sm md:text-base">AI Landing Page</h4><p class="text-xs text-gray-400 mt-1">Dàn ý trang bán hàng</p></div>
+                <div class="glass-card p-4 text-center border-gold/20"><h4 class="font-bold text-gold text-sm md:text-base">AI Viral</h4><p class="text-xs text-gray-400 mt-1">Phân tích trend</p></div>
+                <div class="glass-card p-4 text-center border-gold/20"><h4 class="font-bold text-gold text-sm md:text-base">AI Calendar</h4><p class="text-xs text-gray-400 mt-1">Lịch đăng 30 ngày</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 8: SOCIAL PROOF -->
+    <section class="py-24 relative bg-[#020E22] overflow-hidden">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-[22px] sm:text-3xl md:text-5xl font-black mb-4 whitespace-nowrap">Hơn <span class="text-gradient">400+ Học viên</span> Đã Lột Xác</h2>
+                <p class="text-gray-400 text-lg">Họ đã làm được nhờ Hệ thống. Không có lý do gì bạn lại không.</p>
+            </div>
+            
+            <!-- VIDEO SLIDER (Vertical Videos) -->
+            <div class="mb-24 reveal">
+                <h3 class="text-xl md:text-2xl font-bold text-white mb-6 flex items-center justify-center md:justify-start gap-3">
+                    <span class="w-10 h-10 rounded-full bg-gold/20 flex items-center justify-center text-gold"><i class="fa-solid fa-play"></i></span> 
+                    Video Review Thực Tế
+                </h3>
+                
+                <!-- Horizontal Scroll Container -->
+                <div class="flex overflow-x-auto snap-x snap-mandatory gap-4 md:gap-6 pb-6 hide-scrollbar cursor-grab active:cursor-grabbing w-[calc(100vw-48px)] md:w-full -ml-0 md:ml-0 px-2 md:px-0">
+                    <!-- Video 1 -->
+                    <div class="snap-center shrink-0 w-[240px] md:w-[280px] aspect-[9/16] glass-card overflow-hidden relative group cursor-pointer" onclick="openLightbox('https://www.youtube.com/embed/SvPZt9g4g-A?autoplay=1', 'video')">
+                        <img src="https://i.ytimg.com/vi/SvPZt9g4g-A/hqdefault.jpg" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" alt="Video Review">
+                        <div class="absolute inset-0 bg-black/20 group-hover:bg-black/40 transition-colors"></div>
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <div class="w-14 h-14 rounded-full bg-gold/90 flex items-center justify-center text-primary pl-1 shadow-[0_0_20px_rgba(246,195,67,0.6)] group-hover:scale-110 transition-transform">
+                                <i class="fa-solid fa-play text-xl"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Video 2 -->
+                    <div class="snap-center shrink-0 w-[240px] md:w-[280px] aspect-[9/16] glass-card overflow-hidden relative group cursor-pointer" onclick="openLightbox('https://www.youtube.com/embed/jh6iIK3BEKE?autoplay=1', 'video')">
+                        <img src="https://i.ytimg.com/vi/jh6iIK3BEKE/hqdefault.jpg" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" alt="Video Review">
+                        <div class="absolute inset-0 bg-black/20 group-hover:bg-black/40 transition-colors"></div>
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <div class="w-14 h-14 rounded-full bg-gold/90 flex items-center justify-center text-primary pl-1 shadow-[0_0_20px_rgba(246,195,67,0.6)] group-hover:scale-110 transition-transform">
+                                <i class="fa-solid fa-play text-xl"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Video 3 -->
+                    <div class="snap-center shrink-0 w-[240px] md:w-[280px] aspect-[9/16] glass-card overflow-hidden relative group cursor-pointer" onclick="openLightbox('https://www.youtube.com/embed/8w_2WpQEVms?autoplay=1', 'video')">
+                        <img src="https://i.ytimg.com/vi/8w_2WpQEVms/hqdefault.jpg" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" alt="Video Review">
+                        <div class="absolute inset-0 bg-black/20 group-hover:bg-black/40 transition-colors"></div>
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <div class="w-14 h-14 rounded-full bg-gold/90 flex items-center justify-center text-primary pl-1 shadow-[0_0_20px_rgba(246,195,67,0.6)] group-hover:scale-110 transition-transform">
+                                <i class="fa-solid fa-play text-xl"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Video 4 -->
+                    <div class="snap-center shrink-0 w-[240px] md:w-[280px] aspect-[9/16] glass-card overflow-hidden relative group cursor-pointer" onclick="openLightbox('https://www.youtube.com/embed/F0OQT9whP78?autoplay=1', 'video')">
+                        <img src="https://i.ytimg.com/vi/F0OQT9whP78/hqdefault.jpg" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" alt="Video Review">
+                        <div class="absolute inset-0 bg-black/20 group-hover:bg-black/40 transition-colors"></div>
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <div class="w-14 h-14 rounded-full bg-gold/90 flex items-center justify-center text-primary pl-1 shadow-[0_0_20px_rgba(246,195,67,0.6)] group-hover:scale-110 transition-transform">
+                                <i class="fa-solid fa-play text-xl"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Video 5 -->
+                    <div class="snap-center shrink-0 w-[240px] md:w-[280px] aspect-[9/16] glass-card overflow-hidden relative group cursor-pointer" onclick="openLightbox('https://www.youtube.com/embed/IQn3Ijy3Lic?autoplay=1', 'video')">
+                        <img src="https://i.ytimg.com/vi/IQn3Ijy3Lic/hqdefault.jpg" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" alt="Video Review">
+                        <div class="absolute inset-0 bg-black/20 group-hover:bg-black/40 transition-colors"></div>
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <div class="w-14 h-14 rounded-full bg-gold/90 flex items-center justify-center text-primary pl-1 shadow-[0_0_20px_rgba(246,195,67,0.6)] group-hover:scale-110 transition-transform">
+                                <i class="fa-solid fa-play text-xl"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Video 6 -->
+                    <div class="snap-center shrink-0 w-[240px] md:w-[280px] aspect-[9/16] glass-card overflow-hidden relative group cursor-pointer" onclick="openLightbox('https://www.youtube.com/embed/tLe31SA-sEg?autoplay=1', 'video')">
+                        <img src="https://i.ytimg.com/vi/tLe31SA-sEg/hqdefault.jpg" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" alt="Video Review">
+                        <div class="absolute inset-0 bg-black/20 group-hover:bg-black/40 transition-colors"></div>
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <div class="w-14 h-14 rounded-full bg-gold/90 flex items-center justify-center text-primary pl-1 shadow-[0_0_20px_rgba(246,195,67,0.6)] group-hover:scale-110 transition-transform">
+                                <i class="fa-solid fa-play text-xl"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Video 7 -->
+                    <div class="snap-center shrink-0 w-[240px] md:w-[280px] aspect-[9/16] glass-card overflow-hidden relative group cursor-pointer" onclick="openLightbox('https://www.youtube.com/embed/02KFEhqGjVs?autoplay=1', 'video')">
+                        <img src="https://i.ytimg.com/vi/02KFEhqGjVs/hqdefault.jpg" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" alt="Video Review">
+                        <div class="absolute inset-0 bg-black/20 group-hover:bg-black/40 transition-colors"></div>
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <div class="w-14 h-14 rounded-full bg-gold/90 flex items-center justify-center text-primary pl-1 shadow-[0_0_20px_rgba(246,195,67,0.6)] group-hover:scale-110 transition-transform">
+                                <i class="fa-solid fa-play text-xl"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Video 8 -->
+                    <div class="snap-center shrink-0 w-[240px] md:w-[280px] aspect-[9/16] glass-card overflow-hidden relative group cursor-pointer" onclick="openLightbox('https://www.youtube.com/embed/kJpcA-kuxdQ?autoplay=1', 'video')">
+                        <img src="https://i.ytimg.com/vi/kJpcA-kuxdQ/hqdefault.jpg" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" alt="Video Review">
+                        <div class="absolute inset-0 bg-black/20 group-hover:bg-black/40 transition-colors"></div>
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <div class="w-14 h-14 rounded-full bg-gold/90 flex items-center justify-center text-primary pl-1 shadow-[0_0_20px_rgba(246,195,67,0.6)] group-hover:scale-110 transition-transform">
+                                <i class="fa-solid fa-play text-xl"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Video 9 -->
+                    <div class="snap-center shrink-0 w-[240px] md:w-[280px] aspect-[9/16] glass-card overflow-hidden relative group cursor-pointer" onclick="openLightbox('https://www.youtube.com/embed/CH3HbU_xTlQ?autoplay=1', 'video')">
+                        <img src="https://i.ytimg.com/vi/CH3HbU_xTlQ/hqdefault.jpg" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" alt="Video Review">
+                        <div class="absolute inset-0 bg-black/20 group-hover:bg-black/40 transition-colors"></div>
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <div class="w-14 h-14 rounded-full bg-gold/90 flex items-center justify-center text-primary pl-1 shadow-[0_0_20px_rgba(246,195,67,0.6)] group-hover:scale-110 transition-transform">
+                                <i class="fa-solid fa-play text-xl"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Video 10 -->
+                    <div class="snap-center shrink-0 w-[240px] md:w-[280px] aspect-[9/16] glass-card overflow-hidden relative group cursor-pointer" onclick="openLightbox('https://www.youtube.com/embed/2gC--gQMGWA?autoplay=1', 'video')">
+                        <img src="https://i.ytimg.com/vi/2gC--gQMGWA/hqdefault.jpg" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" alt="Video Review">
+                        <div class="absolute inset-0 bg-black/20 group-hover:bg-black/40 transition-colors"></div>
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <div class="w-14 h-14 rounded-full bg-gold/90 flex items-center justify-center text-primary pl-1 shadow-[0_0_20px_rgba(246,195,67,0.6)] group-hover:scale-110 transition-transform">
+                                <i class="fa-solid fa-play text-xl"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Scroll indicator for Mobile -->
+                <div class="flex justify-center mt-2 gap-2 md:hidden">
+                    <div class="w-6 h-1.5 rounded-full bg-gold"></div>
+                    <div class="w-2 h-1.5 rounded-full bg-white/20"></div>
+                    <div class="w-2 h-1.5 rounded-full bg-white/20"></div>
+                </div>
+            </div>
+
+            <!-- IMAGE REVIEWS (Masonry) -->
+            <div class="reveal">
+                <h3 class="text-xl md:text-2xl font-bold text-white mb-6 flex items-center justify-center md:justify-start gap-3">
+                    <span class="w-10 h-10 rounded-full bg-blue-500/20 flex items-center justify-center text-blue-400"><i class="fa-solid fa-camera-retro"></i></span> 
+                    Hình ảnh & Tin nhắn
+                </h3>
+                <div class="masonry">
+                    <!-- Box 1: Stats -->
+                    <div class="masonry-item glass-card-premium p-8 text-center flex flex-col justify-center min-h-[250px]">
+                        <h3 class="text-5xl font-black text-white mb-2"><span class="counter" data-target="80">0</span>%</h3>
+                        <p class="text-gold font-bold uppercase tracking-wider">Học viên là Chủ Doanh Nghiệp</p>
+                    </div>
+                    <!-- Box 2: Image -->
+                    <div class="masonry-item glass-card overflow-hidden cursor-pointer" onclick="openLightbox('https://placehold.co/600x800/0a1526/F6C343?text=Feedback+Zalo')">
+                        <img src="https://placehold.co/400x500/0a1526/F6C343?text=Zalo+Feedback" alt="Feedback" class="w-full hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <!-- Box 3: Text Testimonial -->
+                    <div class="masonry-item glass-card p-6">
+                        <div class="flex text-gold mb-3"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                        <p class="text-gray-300 italic mb-4">"Từ một người run rẩy khi cầm điện thoại quay, giờ tôi đã tự tin live stream và chốt sale liên tục nhờ dàn ý AI và kỷ luật 30 ngày."</p>
+                        <p class="font-bold text-white">- Anh Nguyễn Văn C - CEO Startup</p>
+                    </div>
+                    <!-- Box 4: Image -->
+                    <div class="masonry-item glass-card overflow-hidden cursor-pointer" onclick="openLightbox('https://placehold.co/800x600/0a1526/F6C343?text=Zoom+Class')">
+                        <img src="https://placehold.co/400x300/0a1526/F6C343?text=Zoom+Class" alt="Zoom Class" class="w-full hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <!-- Box 5: Image -->
+                     <div class="masonry-item glass-card overflow-hidden cursor-pointer" onclick="openLightbox('https://placehold.co/600x900/0a1526/F6C343?text=Feedback+2')">
+                        <img src="https://placehold.co/400x600/0a1526/F6C343?text=Feedback+2" alt="Feedback" class="w-full hover:scale-105 transition-transform duration-500">
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Lightbox Overlay -->
+            <div id="lightbox" class="fixed inset-0 bg-black/95 z-[60] hidden flex-col items-center justify-center p-4 backdrop-blur-sm">
+                <button onclick="closeLightbox()" class="absolute top-6 right-6 text-white text-3xl hover:text-gold transition-colors z-50"><i class="fa-solid fa-xmark"></i></button>
+                <img id="lightbox-img" src="" alt="Zoom" class="hidden max-w-full max-h-[90vh] object-contain rounded-lg shadow-2xl border border-white/10">
+                <iframe id="lightbox-video" src="" class="hidden w-[90vw] max-w-[400px] aspect-[9/16] rounded-xl shadow-2xl border border-white/10" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 9: CURRICULUM (Timeline) -->
+    <section class="py-24 relative bg-[#041024]">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-3xl md:text-5xl font-black mb-4">Lộ trình 30 Ngày <br class="hidden md:block"/><span class="text-gradient">Hành Động Chớp Nhoáng</span></h2>
+            </div>
+            
+            <div class="timeline-container max-w-4xl mx-auto">
+                <!-- Week 1 -->
+                <div class="relative pl-12 md:pl-0 md:w-1/2 md:pr-12 mb-12 reveal">
+                    <div class="absolute left-0 md:left-auto md:-right-[20px] top-0 w-10 h-10 bg-[#020E22] border-2 border-gold rounded-full flex items-center justify-center z-10 font-black text-gold">1</div>
+                    <div class="glass-card p-6 text-left relative">
+                        <div class="absolute top-6 -left-3 md:left-auto md:-right-3 w-0 h-0 border-y-8 border-y-transparent border-r-[12px] border-r-white/10 md:border-r-0 md:border-l-[12px] md:border-l-white/10"></div>
+                        <h3 class="text-xl font-bold text-gold mb-2">TUẦN 1: TƯ DUY & ĐỊNH VỊ</h3>
+                        <ul class="text-gray-300 space-y-2 text-sm">
+                            <li><i class="fa-solid fa-check text-green-500 mr-2"></i>Khai mở tư duy Creator.</li>
+                            <li><i class="fa-solid fa-check text-green-500 mr-2"></i>Tìm ra DNA cá nhân khác biệt.</li>
+                            <li><i class="fa-solid fa-check text-green-500 mr-2"></i>Thiết lập công cụ AI cơ bản.</li>
+                        </ul>
+                    </div>
+                </div>
+                <!-- Week 2 -->
+                <div class="relative pl-12 md:pl-0 md:w-1/2 md:ml-auto md:pl-12 mb-12 reveal">
+                    <div class="absolute left-0 md:-left-[20px] top-0 w-10 h-10 bg-[#020E22] border-2 border-gold rounded-full flex items-center justify-center z-10 font-black text-gold">2</div>
+                    <div class="glass-card p-6 text-left relative">
+                        <div class="absolute top-6 -left-3 w-0 h-0 border-y-8 border-y-transparent border-r-[12px] border-r-white/10"></div>
+                        <h3 class="text-xl font-bold text-gold mb-2">TUẦN 2: KỊCH BẢN THÔI MIÊN</h3>
+                        <ul class="text-gray-300 space-y-2 text-sm">
+                            <li><i class="fa-solid fa-check text-green-500 mr-2"></i>Công thức Hook 3 giây.</li>
+                            <li><i class="fa-solid fa-check text-green-500 mr-2"></i>Sử dụng X100 AI Script.</li>
+                            <li><i class="fa-solid fa-check text-green-500 mr-2"></i>Viết 10 kịch bản trong 1 tiếng.</li>
+                        </ul>
+                    </div>
+                </div>
+                <!-- Week 3 -->
+                <div class="relative pl-12 md:pl-0 md:w-1/2 md:pr-12 mb-12 reveal">
+                    <div class="absolute left-0 md:left-auto md:-right-[20px] top-0 w-10 h-10 bg-[#020E22] border-2 border-gold rounded-full flex items-center justify-center z-10 font-black text-gold">3</div>
+                    <div class="glass-card p-6 text-left relative">
+                        <div class="absolute top-6 -left-3 md:left-auto md:-right-3 w-0 h-0 border-y-8 border-y-transparent border-r-[12px] border-r-white/10 md:border-r-0 md:border-l-[12px] md:border-l-white/10"></div>
+                        <h3 class="text-xl font-bold text-gold mb-2">TUẦN 3: SẢN XUẤT & QUAY DỰNG</h3>
+                        <ul class="text-gray-300 space-y-2 text-sm">
+                            <li><i class="fa-solid fa-check text-green-500 mr-2"></i>Setup góc quay bằng điện thoại.</li>
+                            <li><i class="fa-solid fa-check text-green-500 mr-2"></i>Edit CapCut tiêu chuẩn chuyên nghiệp.</li>
+                            <li><i class="fa-solid fa-check text-green-500 mr-2"></i>Tự tin đứng trước ống kính.</li>
+                        </ul>
+                    </div>
+                </div>
+                <!-- Week 4 -->
+                <div class="relative pl-12 md:pl-0 md:w-1/2 md:ml-auto md:pl-12 reveal">
+                    <div class="absolute left-0 md:-left-[20px] top-0 w-10 h-10 bg-[#020E22] border-2 border-gold rounded-full flex items-center justify-center z-10 font-black text-gold">4</div>
+                    <div class="glass-card p-6 text-left relative">
+                        <div class="absolute top-6 -left-3 w-0 h-0 border-y-8 border-y-transparent border-r-[12px] border-r-white/10"></div>
+                        <h3 class="text-xl font-bold text-gold mb-2">TUẦN 4: PHÂN PHỐI & CHUYỂN ĐỔI</h3>
+                        <ul class="text-gray-300 space-y-2 text-sm">
+                            <li><i class="fa-solid fa-check text-green-500 mr-2"></i>Đăng đa nền tảng chuẩn SEO.</li>
+                            <li><i class="fa-solid fa-check text-green-500 mr-2"></i>Kêu gọi hành động (CTA) tạo lead.</li>
+                            <li><i class="fa-solid fa-check text-green-500 mr-2"></i>Đo lường và tối ưu dài hạn.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 10: OFFER STACK -->
+    <section class="py-24 relative bg-[#020E22]">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-3xl md:text-5xl font-black mb-4">Bạn sẽ nhận được gì trong <br class="hidden md:block"/><span class="text-gradient">X100 CREATOR SYSTEM?</span></h2>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-5xl mx-auto reveal">
+                <div class="glass-card flex items-center p-4 gap-4">
+                    <div class="w-20 h-20 bg-gold/10 rounded-lg flex items-center justify-center shrink-0 border border-gold/30 text-2xl text-gold"><i class="fa-solid fa-video"></i></div>
+                    <div><h4 class="font-bold text-white">Chương trình 30 DAY X100ACTION</h4><p class="text-sm text-gray-400">12 buổi LIVE Zoom + 30 ngày thực chiến.</p></div>
+                </div>
+                <div class="glass-card flex items-center p-4 gap-4">
+                    <div class="w-20 h-20 bg-gold/10 rounded-lg flex items-center justify-center shrink-0 border border-gold/30 text-2xl text-gold"><i class="fa-solid fa-robot"></i></div>
+                    <div><h4 class="font-bold text-white">X100 CREATOR AI™</h4><p class="text-sm text-gray-400">Hệ thống Prompt AI độc quyền viết kịch bản.</p></div>
+                </div>
+                <div class="glass-card flex items-center p-4 gap-4">
+                    <div class="w-20 h-20 bg-gold/10 rounded-lg flex items-center justify-center shrink-0 border border-gold/30 text-2xl text-gold"><i class="fa-solid fa-layer-group"></i></div>
+                    <div><h4 class="font-bold text-white">Templates & Frameworks</h4><p class="text-sm text-gray-400">Biểu mẫu kịch bản, quy trình điền lỗ trống.</p></div>
+                </div>
+                <div class="glass-card flex items-center p-4 gap-4">
+                    <div class="w-20 h-20 bg-gold/10 rounded-lg flex items-center justify-center shrink-0 border border-gold/30 text-2xl text-gold"><i class="fa-solid fa-list-check"></i></div>
+                    <div><h4 class="font-bold text-white">Creator Checklists</h4><p class="text-sm text-gray-400">Danh sách kiểm tra quay, dựng, đăng bài.</p></div>
+                </div>
+                <div class="glass-card flex items-center p-4 gap-4">
+                    <div class="w-20 h-20 bg-gold/10 rounded-lg flex items-center justify-center shrink-0 border border-gold/30 text-2xl text-gold"><i class="fa-solid fa-film"></i></div>
+                    <div><h4 class="font-bold text-white">CapCut Pro Guide</h4><p class="text-sm text-gray-400">Hướng dẫn kỹ xảo dựng video trên điện thoại.</p></div>
+                </div>
+                <div class="glass-card flex items-center p-4 gap-4">
+                    <div class="w-20 h-20 bg-gold/10 rounded-lg flex items-center justify-center shrink-0 border border-gold/30 text-2xl text-gold"><i class="fa-solid fa-users"></i></div>
+                    <div><h4 class="font-bold text-white">Private Community</h4><p class="text-sm text-gray-400">Tham gia cộng đồng Skool & Zalo trọn đời.</p></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 11: VALUE STACK & SECTION 12: PRICING -->
+    <section id="pricing" class="py-24 relative bg-[#041024]">
+        <div class="absolute inset-0 bg-gold-gradient opacity-5"></div>
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="flex flex-col lg:flex-row gap-12 max-w-6xl mx-auto items-center">
+                
+                <!-- Value Stack -->
+                <div class="w-full lg:w-1/2 reveal">
+                    <h2 class="text-3xl font-black mb-8">Tổng hợp <span class="text-gradient">Giá Trị Bạn Sở Hữu</span></h2>
+                    
+                    <div class="space-y-4 mb-8">
+                        <div class="flex justify-between items-center border-b border-white/10 pb-2">
+                            <span class="text-gray-200 font-medium"><i class="fa-solid fa-check text-green-500 mr-2"></i> Khóa học 30 DAY X100ACTION</span>
+                        </div>
+                        <div class="flex justify-between items-center border-b border-white/10 pb-2">
+                            <span class="text-gray-200 font-medium"><i class="fa-solid fa-check text-green-500 mr-2"></i> X100 CREATOR AI™</span>
+                            <span class="text-gold font-bold">~ 3.000.000đ</span>
+                        </div>
+                        <div class="flex justify-between items-center border-b border-white/10 pb-2">
+                            <span class="text-gray-200 font-medium"><i class="fa-solid fa-check text-green-500 mr-2"></i> Bộ Template & Framework</span>
+                        </div>
+                        <div class="flex justify-between items-center border-b border-white/10 pb-2">
+                            <span class="text-gray-200 font-medium"><i class="fa-solid fa-check text-green-500 mr-2"></i> Checklist vận hành hệ thống</span>
+                        </div>
+                        <div class="flex justify-between items-center border-b border-white/10 pb-2">
+                            <span class="text-gray-200 font-medium"><i class="fa-solid fa-check text-green-500 mr-2"></i> Quyền truy cập Cộng đồng trọn đời</span>
+                        </div>
+                        <div class="flex justify-between items-center border-b border-white/10 pb-2">
+                            <span class="text-gray-200 font-medium"><i class="fa-solid fa-check text-green-500 mr-2"></i> Quyền học lại miễn phí (Lifetime)</span>
+                        </div>
+                        <div class="flex justify-between items-center border-b border-white/10 pb-2">
+                            <span class="text-gray-200 font-medium"><i class="fa-solid fa-check text-green-500 mr-2"></i> Review bài trực tiếp (Nếu đúng tiến độ)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pricing Card -->
+                <div class="w-full lg:w-1/2 reveal">
+                    <div class="glass-card-premium p-10 text-center relative overflow-hidden transform hover:scale-[1.02] transition-transform duration-500">
+                        <div class="absolute top-6 -right-12 w-48 text-center bg-red-600 text-white text-[11px] md:text-xs font-bold py-1.5 uppercase tracking-widest transform rotate-45 shadow-lg">Tiết kiệm 500k</div>
+                        
+                        <h3 class="text-2xl font-bold text-white mb-2">ĐẦU TƯ CHO SỰ NGHIỆP</h3>
+                        <p class="text-gray-400 mb-6">Chỉ thanh toán 1 lần. Truy cập trọn đời.</p>
+                        
+                        <div class="mb-2 text-gray-500 line-through text-2xl font-medium">1.490.000 VNĐ</div>
+                        <div class="text-6xl font-black text-gradient mb-8">990.000 <span class="text-2xl">VNĐ</span></div>
+                        
+                        <a href="#" class="btn-primary w-full text-xl py-5 mb-6">ĐĂNG KÝ NGAY</a>
+                        
+                        <div class="flex items-center justify-center gap-2 text-gray-400 text-sm">
+                            <i class="fa-solid fa-lock text-gold"></i> Thanh toán 100% bảo mật
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 13: GUARANTEE -->
+    <section class="py-16 relative bg-[#020E22] border-y border-white/5">
+        <div class="container mx-auto px-6">
+            <div class="max-w-4xl mx-auto glass-card p-8 md:p-12 text-center relative overflow-hidden">
+                <div class="absolute -top-10 -right-10 text-[150px] text-white/5"><i class="fa-solid fa-handshake"></i></div>
+                <h2 class="text-2xl md:text-3xl font-black mb-6 relative z-10 text-white">CAM KẾT <span class="text-gold">SỰ ĐỒNG HÀNH</span></h2>
+                <p class="text-gray-400 mb-6 max-w-2xl mx-auto relative z-10">Chúng tôi <strong>KHÔNG</strong> cam kết kết quả ảo, <strong>KHÔNG</strong> cam kết hoàn tiền nếu bạn lười biếng. Nhưng chúng tôi cam kết sẽ đi cùng bạn đến cùng:</p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-left max-w-2xl mx-auto relative z-10">
+                    <div class="flex gap-3 items-start"><i class="fa-solid fa-shield text-gold mt-1"></i><p class="text-sm text-gray-300"><strong>Học lại miễn phí:</strong> Tham gia lại mọi khóa học trên hệ thống Skool.</p></div>
+                    <div class="flex gap-3 items-start"><i class="fa-solid fa-shield text-gold mt-1"></i><p class="text-sm text-gray-300"><strong>Cập nhật trọn đời:</strong> Nhận miễn phí mọi update nội dung và AI mới nhất.</p></div>
+                    <div class="flex gap-3 items-start"><i class="fa-solid fa-shield text-gold mt-1"></i><p class="text-sm text-gray-300"><strong>Support liên tục:</strong> Được đặt câu hỏi trong cộng đồng Skool, Facebook, Zalo.</p></div>
+                    <div class="flex gap-3 items-start"><i class="fa-solid fa-shield text-gold mt-1"></i><p class="text-sm text-gray-300"><strong>Ưu tiên Review:</strong> Nếu bạn làm bài tập đúng tiến độ, tôi sẽ trực tiếp review.</p></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 14: FAQ -->
+    <section class="py-24 relative bg-[#041024]">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-3xl md:text-5xl font-black mb-4">Câu Hỏi <span class="text-gradient">Thường Gặp</span></h2>
+            </div>
+            
+            <div class="max-w-3xl mx-auto reveal">
+                <!-- FAQ Item 1 -->
+                <div class="mb-4">
+                    <button class="faq-btn w-full text-left p-5 glass-card font-bold text-white flex justify-between items-center focus:outline-none hover:border-gold/50 transition-colors">
+                        <span>1. Khóa học diễn ra qua hình thức nào?</span>
+                        <i class="fa-solid fa-plus text-gold transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-content hidden p-5 border-x border-b border-gold/20 rounded-b-xl bg-white/5 text-gray-400 text-sm">
+                        Học trực tiếp qua Zoom (12 buổi) kết hợp làm bài tập thực hành trên hệ thống Skool và Zalo nhóm trong suốt 30 ngày.
+                    </div>
+                </div>
+                <!-- FAQ Item 2 -->
+                <div class="mb-4">
+                    <button class="faq-btn w-full text-left p-5 glass-card font-bold text-white flex justify-between items-center focus:outline-none hover:border-gold/50 transition-colors">
+                        <span>2. Tôi không biết gì về AI có học được không?</span>
+                        <i class="fa-solid fa-plus text-gold transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-content hidden p-5 border-x border-b border-gold/20 rounded-b-xl bg-white/5 text-gray-400 text-sm">
+                        Hoàn toàn được. Hệ thống Prompt đã được đóng gói sẵn, bạn chỉ cần Copy & Paste và điền thông tin ngành nghề của bạn.
+                    </div>
+                </div>
+                <!-- FAQ Item 3 -->
+                <div class="mb-4">
+                    <button class="faq-btn w-full text-left p-5 glass-card font-bold text-white flex justify-between items-center focus:outline-none hover:border-gold/50 transition-colors">
+                        <span>3. Tôi có cần mua máy quay đắt tiền không?</span>
+                        <i class="fa-solid fa-plus text-gold transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-content hidden p-5 border-x border-b border-gold/20 rounded-b-xl bg-white/5 text-gray-400 text-sm">
+                        Không. Điểm cốt lõi của khóa học là sử dụng ĐIỆN THOẠI. Chỉ cần smartphone của bạn có camera rõ nét là đủ để tạo ra nội dung triệu view.
+                    </div>
+                </div>
+                <!-- FAQ Item 4 -->
+                <div class="mb-4">
+                    <button class="faq-btn w-full text-left p-5 glass-card font-bold text-white flex justify-between items-center focus:outline-none hover:border-gold/50 transition-colors">
+                        <span>4. Lỡ buổi học Zoom thì có xem lại được không?</span>
+                        <i class="fa-solid fa-plus text-gold transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-content hidden p-5 border-x border-b border-gold/20 rounded-b-xl bg-white/5 text-gray-400 text-sm">
+                        Tất cả các buổi học đều được ghi hình lại và update lên hệ thống Skool để bạn xem lại bất cứ lúc nào.
+                    </div>
+                </div>
+                <!-- FAQ Item 5 -->
+                <div class="mb-4">
+                    <button class="faq-btn w-full text-left p-5 glass-card font-bold text-white flex justify-between items-center focus:outline-none hover:border-gold/50 transition-colors">
+                        <span>5. Thanh toán xong tôi nhận thông tin thế nào?</span>
+                        <i class="fa-solid fa-plus text-gold transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-content hidden p-5 border-x border-b border-gold/20 rounded-b-xl bg-white/5 text-gray-400 text-sm">
+                        Ngay sau khi thanh toán thành công, hệ thống sẽ tự động gửi email xác nhận kèm link tham gia nhóm Zalo và tài khoản Skool.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 15: FINAL CTA -->
+    <section class="py-32 relative bg-[#020E22] overflow-hidden">
+        <div class="absolute inset-0 bg-gold-gradient opacity-10"></div>
+        <div class="absolute bottom-0 left-0 w-full h-1/2 bg-gradient-to-t from-[#020E22] to-transparent"></div>
+        
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="flex flex-col items-center text-center max-w-4xl mx-auto reveal">
+                <!-- Avatar Giảng viên (Khác ảnh Hero) -->
+                <div class="w-24 h-24 rounded-full border-2 border-gold overflow-hidden mb-6 shadow-gold-glow">
+                    <img src="images/avatar.jpg" alt="Giảng viên" class="w-full h-full object-cover object-top">
+                </div>
+                
+                <h2 class="text-3xl sm:text-4xl md:text-6xl font-black text-white mb-6 leading-tight flex flex-col gap-1 md:gap-2">
+                    <span class="whitespace-nowrap">Thời Gian Không Chờ Đợi.</span>
+                    <span class="text-[26px] sm:text-4xl md:text-6xl">Đối Thủ Của Bạn</span>
+                    <span class="text-gradient whitespace-nowrap text-[28px] sm:text-4xl md:text-6xl">Đang Bắt Đầu Rồi!</span>
+                </h2>
+                <p class="text-xl text-gray-400 mb-10 font-medium max-w-2xl">
+                    Đừng chần chừ nữa. Sở hữu ngay Hệ thống kiến tạo thương hiệu cá nhân bằng Video và AI trước khi ưu đãi kết thúc.
+                </p>
+                <a href="#pricing" class="btn-primary text-2xl py-6 px-16 shadow-[0_0_50px_rgba(246,195,67,0.5)]">
+                    ĐĂNG KÝ NGAY HÔM NAY
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-8 bg-[#010814] border-t border-white/5 text-center text-gray-500 text-sm">
+        <div class="container mx-auto px-6">
+            <p>&copy; 2026 X100 CREATOR SYSTEM™. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // 1. Scroll Reveal Animation
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        // 2. Counter Animation
+        const counters = document.querySelectorAll('.counter');
+        const counterObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const counter = entry.target;
+                    const target = +counter.getAttribute('data-target');
+                    const duration = 2000;
+                    const increment = target / (duration / 16);
+                    let current = 0;
+                    const updateCounter = () => {
+                        current += increment;
+                        if (current < target) {
+                            counter.innerText = Math.ceil(current);
+                            requestAnimationFrame(updateCounter);
+                        } else {
+                            counter.innerText = target;
+                        }
+                    };
+                    updateCounter();
+                    counterObserver.unobserve(counter);
+                }
+            });
+        }, { threshold: 0.5 });
+        counters.forEach(counter => counterObserver.observe(counter));
+
+        // 3. Accordion (FAQ)
+        const faqBtns = document.querySelectorAll('.faq-btn');
+        faqBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const content = btn.nextElementSibling;
+                const icon = btn.querySelector('i');
+                content.classList.toggle('hidden');
+                if(content.classList.contains('hidden')){
+                    icon.classList.replace('fa-minus', 'fa-plus');
+                } else {
+                    icon.classList.replace('fa-plus', 'fa-minus');
+                }
+            });
+        });
+
+        // 4. Sticky Mobile CTA
+        const stickyCTA = document.getElementById('stickyCTA');
+        const heroSection = document.querySelector('section');
+        window.addEventListener('scroll', () => {
+            if (window.innerWidth < 768) {
+                if (window.scrollY > heroSection.offsetHeight) {
+                    stickyCTA.classList.remove('translate-y-full');
+                } else {
+                    stickyCTA.classList.add('translate-y-full');
+                }
+            }
+        });
+
+        // 5. 3D Tilt Effect for SaaS Mockup (Vanilla JS)
+        const tiltElement = document.querySelector('.tilt-effect');
+        if (tiltElement) {
+            tiltElement.addEventListener('mousemove', (e) => {
+                const rect = tiltElement.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                const rotateX = ((y - centerY) / centerY) * -5; // Max rotation 5deg
+                const rotateY = ((x - centerX) / centerX) * 5;
+                
+                tiltElement.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
+                tiltElement.style.transition = 'none';
+            });
+            
+            tiltElement.addEventListener('mouseleave', () => {
+                tiltElement.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
+                tiltElement.style.transition = 'transform 0.5s ease-out';
+            });
+        }
+
+        // 6. Lightbox
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightbox-img');
+        const lightboxVid = document.getElementById('lightbox-video');
+        
+        function openLightbox(src, type = 'image') {
+            if (type === 'video') {
+                lightboxImg.classList.add('hidden');
+                lightboxVid.src = src;
+                lightboxVid.classList.remove('hidden');
+            } else {
+                lightboxVid.classList.add('hidden');
+                lightboxVid.src = '';
+                lightboxImg.src = src;
+                lightboxImg.classList.remove('hidden');
+            }
+            lightbox.classList.remove('hidden');
+            lightbox.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+        
+        function closeLightbox() {
+            lightbox.classList.add('hidden');
+            lightbox.classList.remove('flex');
+            document.body.style.overflow = 'auto';
+            lightboxImg.src = '';
+            lightboxVid.src = '';
+        }
+        
+        // Close lightbox on click outside
+        lightbox.addEventListener('click', (e) => {
+            if (e.target === lightbox) {
+                closeLightbox();
+            }
+        });
+    </script>
+</body>
+</html>
